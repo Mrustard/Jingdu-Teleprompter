@@ -1,14 +1,29 @@
 # 镜读 Jingdu · 录课提词器
 
-**Python 版 2.3 · 作者 Mrustard**
+**作者 Mrustard**　·　Windows / macOS / Web / Python　·　简体中文 / English
 
 镜读是一款为教师和录课操作员设计的本地提词器。老师可以继续用 Word 写稿，保留彩色提示、插图和公式。操作员可以在录课时控制滚动、快速回看上一段，并在提词镜显示镜像文字时通过小窗正向跟读。
 
+## 选择版本
+
+[**在线打开镜读**](https://mrustard.github.io/Jingdu-Teleprompter/)　·　[下载离线网页版](downloads/Jingdu-Web.zip?raw=1)　·　[查看快捷键](#快捷键)
+
+| 版本 | 如何打开 | Word 修改后 |
+| --- | --- | --- |
+| [Windows EXE 2.2](downloads/Jingdu-Windows.exe?raw=1) | 双击 `Jingdu-Windows.exe`，需要 Edge 或 Chrome，无需 Python | 使用「专用讲稿」并在 Word 中保存，自动刷新 |
+| [macOS 2.2](downloads/Jingdu-macOS.zip?raw=1) | 在访达解压，打开 `Jingdu.app` | 应用模式支持专用讲稿自动刷新，网页模式手动刷新 |
+| [离线网页 HTML](downloads/Jingdu-Web.zip?raw=1) | 解压后用新版 Edge 或 Chrome 打开 `Jingdu.html` | 点击「刷新讲稿」或重新选择文件 |
+| [Python 2.3](downloads/Jingdu-Python.zip?raw=1) | 解压后运行 `Jingdu.py`，Windows 可双击 `启动镜读.cmd` | 支持专用讲稿自动刷新，也可跟踪启动时指定的文件 |
+
+如果点下载链接后进入 GitHub 文件预览页，点 **Download raw file** 保存。macOS 应用尚未签名或公证，也未经 Mac 实机验证。若无法启动，可改用离线网页版。缺少系统 Perl 时，Mac 启动器会尝试打开内置网页。
+
+**第一次试用**时可直接打开试读稿，按空格播放或暂停，用右侧的「滚动速度」滑块调整语速。界面语言可以在顶部切换。
+
 ![镜读试读画面，勾股定理公式随正文排版，左右三角标出阅读位置](docs/preview.png)
 
-## 快速开始
+### Python 版启动方式
 
-需要 **Python 3.9 或更高版本**，建议使用新版 Microsoft Edge 或 Google Chrome。程序只使用 Python 标准库，无需安装第三方包。界面可在顶部切换简体中文和 English。
+需要 **Python 3.9 或更高版本**，建议使用新版 Microsoft Edge 或 Google Chrome。程序只使用 Python 标准库，无需安装第三方包。
 
 **Windows** 用户可解压下载包，双击 `启动镜读.cmd`。也可以在 [Jingdu.py](Jingdu.py) 所在目录运行以下命令。
 
@@ -18,13 +33,17 @@ python Jingdu.py
 
 macOS 或 Linux 用户可运行 `python3 Jingdu.py`。本版主要在 Windows 上测试，macOS 和 Linux 的编辑器联动尚未实机验证。
 
-启动后会打开内置试读稿。按 **空格** 开始滚动，拖动右侧的「滚动速度」滑块调整语速，再按空格暂停。录课期间请保留启动程序的终端窗口。
+录课期间请保留启动 Python 程序的终端窗口。
 
 ## 用 Word 备稿
 
-### 保留老师的原稿
+### 网页版
 
-1. 点击「专用讲稿」，在本机编辑器中打开一份新的空白 `.docx`。此功能需要安装 Word 或兼容的文档编辑器。
+点击「专用讲稿」下载空白 Word 副本，用 Word 打开，粘贴内容并保存。回到网页点「载入 Word」选择该文件。之后每次修改都需手动刷新。
+
+### Windows、macOS 应用模式和 Python 版
+
+1. 点击「专用讲稿」，在本机编辑器中打开一份新的空白 `.docx`。Windows 和 Mac 应用需要 Microsoft Word，Python 版也可调用系统关联的文档编辑器。
 2. 复制老师的讲稿，粘贴时选择「保留源格式」。按 `Ctrl + S` 保存，macOS 使用 `⌘ + S`。
 3. 回到镜读核对内容。保存后画面会自动刷新并暂停，按空格继续播放。
 4. 要改同一份稿，点「编辑本稿」。再点「专用讲稿」会另建一份，之前的稿件仍保留在默认的「文档 / 镜读讲稿」目录中。
@@ -33,7 +52,7 @@ macOS 或 Linux 用户可运行 `python3 Jingdu.py`。本版主要在 Windows �
 
 点击「载入 Word」选择 `.docx` 或 `.txt`。修改后可点「刷新讲稿」重新读取。如果文件已改名、移动或另存，请重新选择。旧版 `.doc` 请先另存为 `.docx`。
 
-需要持续跟踪已有的 Word 文件时，可把一个 `.docx` 拖到 Windows 启动脚本上，或在启动时传入文件路径。
+使用 **Python 版**持续跟踪已有的 Word 文件时，可把一个 `.docx` 拖到 Windows 的 `启动镜读.cmd` 上，或在启动时传入文件路径。
 
 ```bash
 python Jingdu.py "课程讲稿.docx"
@@ -74,13 +93,13 @@ python Jingdu.py "课程讲稿.docx"
 | --- | --- |
 | Word 内置公式（OMML） | 读取公式结构并随正文字号缩放。 |
 | MathType 嵌入公式 | 读取文档里保存的公式预览，优先绘制可识别的 WMF 矢量图。读取兼容预览无需安装 MathType。 |
-| 其他 WMF / EMF 预览 | Windows 下会尝试调用系统图形组件转换。此功能仅适用于 Windows。 |
+| 其他 WMF / EMF 预览 | 仅在 Windows 运行 Python 2.3 版时，会额外尝试调用系统图形组件转换。 |
 
-在一份含 **67 处 MathType 公式**的测试讲稿中，主画面、复制屏小窗和教师窗口均载入了全部公式。其他讲稿的显示效果取决于文档中保存的预览和本机字体。
+在 Python 版的一份含 **67 处 MathType 公式**的测试讲稿中，主画面、复制屏小窗和教师窗口均载入了全部公式。其他讲稿的显示效果取决于文档中保存的预览和本机字体。
 
 **录制前请核对分数、上下标、矩阵和特殊符号。** 如果预览缺失、损坏或字体不全，可在 Word 副本中将显示异常的公式单独粘贴为 PNG，保留原稿中的可编辑公式。
 
-## 启动选项与退出
+## Python 版启动选项与退出
 
 | 命令 | 用途 |
 | --- | --- |
