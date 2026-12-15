@@ -1,4 +1,4 @@
-# 镜读 Jingdu · 录课提词器
+# 镜读 Jingdu · 提词器
 
 **作者 Mrustard**　·　Windows / macOS / Web / Python　·　简体中文 / English
 
